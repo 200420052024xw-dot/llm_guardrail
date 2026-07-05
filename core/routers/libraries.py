@@ -144,7 +144,11 @@ async def import_jsonl(
                         keywords=data.get("keywords", []),
                     ))
                 else:
-                    parsed = PublicEntryIn(entity_type=data["type"], value=str(data["value"]), label=data.get("label", ""))
+                    parsed = PublicEntryIn(
+                        entity_type=data.get("entity_type") or data["type"],
+                        value=str(data["value"]),
+                        label=data.get("label", ""),
+                    )
                     db.add(PublicEntry(user_id=user.id, **parsed.model_dump()))
                 await db.flush()
             imported += 1

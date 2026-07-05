@@ -2,9 +2,9 @@ from datetime import datetime
 
 from core.sentence_splitter import build_semantic_detection_request
 from core.schemas import ChatRequest, ChatResponse
+from core.record_logger import write_stage_record
 from detection.semantic_client import Detector
 from llm.call_llm import call_llm
-from logs.logger import write_stage_record
 
 
 detector = Detector()

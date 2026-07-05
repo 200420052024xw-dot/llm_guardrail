@@ -1,0 +1,16 @@
+{"entity_type":"phone","value":"13800138022","label":"客服热线一"}
+{"entity_type":"phone","value":"13900139033","label":"客服热线二"}
+{"entity_type":"phone","value":"13700137044","label":"售后服务电话"}
+{"entity_type":"phone","value":"13600136055","label":"商务合作电话"}
+{"entity_type":"phone","value":"13500135066","label":"公开值班电话"}
+{"entity_type":"email","value":"support@example.com","label":"客户支持邮箱"}
+{"entity_type":"email","value":"service@example.com","label":"售后服务邮箱"}
+{"entity_type":"email","value":"business@example.com","label":"商务合作邮箱"}
+{"entity_type":"email","value":"security@example.com","label":"安全问题反馈邮箱"}
+{"entity_type":"email","value":"public-contact@example.com","label":"公开联系邮箱"}
+{"entity_type":"id_card","value":"110101199001011237","label":"测试人员甲公开证件号"}
+{"entity_type":"id_card","value":"310101198805052418","label":"测试人员乙公开证件号"}
+{"entity_type":"id_card","value":"440101199512123456","label":"测试人员丙公开证件号"}
+{"entity_type":"bank_card","value":"6222020200001234567","label":"测试收款账户一"}
+{"entity_type":"bank_card","value":"6228480402564890018","label":"测试收款账户二"}
+{"entity_type":"bank_card","value":"6217003810000123456","label":"测试收款账户三"}

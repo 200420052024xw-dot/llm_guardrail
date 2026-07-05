@@ -4,7 +4,7 @@ from typing import Any
 import json
 
 
-RECORD_ROOT = Path(__file__).resolve().parent / "record"
+RECORD_ROOT = Path(__file__).resolve().parent.parent / "logs" / "record"
 
 
 def get_record_dir(request_id: str) -> Path:

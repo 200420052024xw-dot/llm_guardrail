@@ -60,7 +60,7 @@ async def evaluate_text(
 def _evaluate(user_id: str, text: str, facts: list[dict], allowed_entities: set[tuple[str, str]], model_config=None, request_id=None):
     kwargs = {}
     if model_config:
-        kwargs = {"api_key": model_config["api_key"], "base_url": model_config["base_url"], "model": model_config["model"]}
+        kwargs = {"api_key": model_config["api_key"], "base_url": model_config["base_url"], "chat_model": model_config["model"]}
 
     # Use ChromaDB vector store for similarity search
     embedding_client = _get_embedding_client()

@@ -35,7 +35,7 @@ class Settings(BaseSettings):
             password = quote_plus(self.db_password)
             database = quote_plus(self.db_name)
             return f"mysql+asyncmy://{user}:{password}@{self.db_host}:{self.db_port}/{database}?charset=utf8mb4"
-        return "sqlite+aiosqlite:///./llm_guardrails.db"
+        return "sqlite+aiosqlite:///./data/llm_guardrails.db"
 
 
 @lru_cache(maxsize=1)

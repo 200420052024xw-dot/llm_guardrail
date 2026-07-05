@@ -84,7 +84,7 @@ def vectorize_user_facts_sync(user_id: str, facts: list[dict[str, Any]], embeddi
         pass
 
     # Prepare data
-    ids = [f"{row['fact_id']}_{row['text_type']}" for row in rows]
+    ids = [f"{row['fact_id']}_{row['text_type']}_{index}" for index, row in enumerate(rows)]
     texts = [row["text"] for row in rows]
     metadatas = [
         {

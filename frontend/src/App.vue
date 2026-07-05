@@ -11,6 +11,7 @@ type Confidential={id:string;text:string;category:string;confidential_level:stri
 type PublicEntry={id:string;entity_type:string;value:string;label:string;enabled:boolean}
 const md=new MarkdownIt({breaks:true,linkify:true})
 const render=(value:string)=>DOMPurify.sanitize(md.render(value||''))
+const clientId=()=>globalThis.crypto?.randomUUID?.()||`client-${Date.now()}-${Math.random().toString(16).slice(2)}`
 const user=ref<User|null>(null),authMode=ref<'login'|'register'>('login'),username=ref(''),password=ref(''),error=ref('')
 const conversations=ref<Conversation[]>([]),activeId=ref(''),messages=ref<Message[]>([]),input=ref(''),sending=ref(false),aborter=ref<AbortController|null>(null)
 const settingsOpen=ref(false),settingsTab=ref<'model'|'confidential'|'public'>('model'),notice=ref(''),userMenuOpen=ref(false)
@@ -45,11 +46,11 @@ async function regenerate(index:number){const previous=messages.value.slice(0,in
 
 async function send(){
   const content=input.value.trim();if(!content||sending.value)return;if(!modelConfigured.value){notice.value='请先配置模型后再发送消息';await openSettings('model');return}if(!activeId.value)await createConversation()
-  input.value='';sending.value=true;const local:Message={id:crypto.randomUUID(),role:'user',content,risk_types:[],status:'complete'};const assistant:Message={id:crypto.randomUUID(),role:'assistant',content:'',risk_types:[],status:'thinking'};messages.value.push(local,assistant);await scrollBottom()
+  input.value='';sending.value=true;const local:Message={id:clientId(),role:'user',content,risk_types:[],status:'complete'};const assistant:Message={id:clientId(),role:'assistant',content:'',risk_types:[],status:'thinking'};messages.value.push(local,assistant);await scrollBottom()
   aborter.value=new AbortController()
   try{
     const response=await fetch(`/api/conversations/${activeId.value}/messages/stream`,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({content}),signal:aborter.value.signal})
-    if(!response.ok)throw new Error((await response.json()).detail||'发送失败')
+    if(!response.ok){const text=await response.text();let detail='';try{detail=JSON.parse(text).detail||''}catch{}throw new Error(detail||text||`发送失败 (${response.status})`)}
     const reader=response.body!.getReader(),decoder=new TextDecoder();let buffer=''
     while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const frames=buffer.split('\n\n');buffer=frames.pop()||''
       for(const frame of frames){const lines=frame.split('\n'),event=lines.find(x=>x.startsWith('event:'))?.slice(6).trim(),dataLine=lines.find(x=>x.startsWith('data:'))?.slice(5).trim();if(!event||!dataLine)continue;const data=JSON.parse(dataLine)
